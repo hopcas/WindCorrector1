@@ -1,0 +1,10 @@
+{
+  "dict_files": ["custom_dict.csv"],
+  "rules": [
+    {"name": "date_format", "pattern": "(\\d{4})/(\\d{1,2})/(\\d{1,2})", "replacement": "\\1年\\2月\\3日"},
+    {"name": "phone_number_hint", "pattern": "1[3-9]\\d{9}", "replacement": null, "action": "mark"},
+    {"name": "double_comma", "pattern": ",,", "replacement": "，", "action": "replace"},
+    {"name": "typo_company", "pattern": "有线公司", "replacement": "有限公司", "action": "replace"},
+    {"name": "typo_agree", "pattern": "同义", "replacement": "同意", "action": "replace"}
+  ]
+}

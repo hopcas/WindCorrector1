@@ -1,0 +1,26 @@
+input:
+  root_dir: "./test_docs"
+  extensions: [".txt", ".docx"]
+  recursive: true
+
+output:
+  save_mode: "overwrite"  # or "new_folder"
+  backup_suffix: ".bak"
+
+performance:
+  max_workers: 16
+  queue_size: 100
+
+custom:
+  dict_path: "./custom_dict.csv"
+  rules_path: "./custom_rules.json"
+
+logging:
+  level: "INFO"
+  file: "./logs/corrector.log"
+  max_bytes: 10485760
+  backup_count: 5
+
+report:
+  format: "html"
+  output_path: "./reports/"
