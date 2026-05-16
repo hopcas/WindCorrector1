@@ -1,11 +1,11 @@
-# 狂风校对器 (WindCorrector)
+# 狂风文档处理器 (Wind DocProcessor)
 
-基于 Python 多线程并行处理的高速文档校对系统。支持批量扫描 `.txt` 和 `.docx` 文件，自动完成错别字纠正、标点规范化、中英文间距调整。
+基于 Python 多线程并行处理的高速文档自动化处理系统。支持批量扫描 `.txt`、`.docx` 和 `.xlsx` 文件，自动完成内容去重、表格整理、错别字纠正、标点规范化。
 
 ## 功能特性
 - 多线程高并发处理
-- 支持 `.txt` 和 `.docx`
-- 错别字修正、标点规范化、格式清洗
+- 支持 `.txt`、`.docx` 和 `.xlsx`
+- 内容去重、Excel 整理、错别字修正、标点规范化、格式清洗
 - 自定义词库（白名单）和自定义正则规则
 - 生成详细的 HTML 校对报告和运行日志
 
@@ -16,7 +16,7 @@ pip install -r requirements.txt
 ```
 
 ## 目录结构
-- `wind_corrector.py`: 主程序入口
+- `main.py`: 主程序入口
 - `core/`: 核心模块代码
 - `config.yaml`: 配置文件
 - `custom_dict.csv`: 自定义词典（白名单）
@@ -26,9 +26,9 @@ pip install -r requirements.txt
 - `reports/`: HTML报告目录
 
 ## 运行方式
-执行以下命令启动校对流水线：
+执行以下命令启动处理流水线：
 ```bash
-python wind_corrector.py --config config.yaml
+python main.py --config config.yaml
 ```
 
 ## 配置说明 (config.yaml)

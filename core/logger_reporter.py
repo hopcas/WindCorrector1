@@ -46,7 +46,7 @@ class LoggerReporter:
         <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>狂风校对器 - 智能校对报告</title>
+            <title>狂风文档处理器 - 智能处理报告</title>
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
             <style>
@@ -73,8 +73,8 @@ class LoggerReporter:
             <!-- Header -->
             <div class="report-header text-center">
                 <div class="container">
-                    <h1 class="display-5 fw-bold mb-3"><i class="bi bi-shield-check me-3"></i>狂风文档智能校对报告</h1>
-                    <p class="lead mb-0">自动检测并修复了错别字、敏感词及格式错误，为您的专业形象保驾护航。</p>
+                    <h1 class="display-5 fw-bold mb-3"><i class="bi bi-shield-check me-3"></i>狂风文档智能处理报告</h1>
+                    <p class="lead mb-0">自动检测并修复了错别字、重复内容及格式错误，为您的专业形象保驾护航。</p>
                     <p class="mt-2 text-white-50"><small>生成时间: {{ generate_time }}</small></p>
                 </div>
             </div>
@@ -102,7 +102,7 @@ class LoggerReporter:
                     </div>
                 </div>
 
-                <h3 class="mb-4 text-secondary"><i class="bi bi-file-earmark-text me-2"></i>详细校对记录</h3>
+                <h3 class="mb-4 text-secondary"><i class="bi bi-file-earmark-text me-2"></i>详细处理记录</h3>
 
                 {% if results %}
                     {% for r in results %}
@@ -127,10 +127,10 @@ class LoggerReporter:
                             <table class="table table-hover mb-0">
                                 <thead>
                                     <tr>
-                                        <th width="15%" class="ps-4">错误类型</th>
-                                        <th width="40%">原文内容 (发现错误)</th>
+                                        <th width="15%" class="ps-4">处理类型</th>
+                                        <th width="40%">原文/操作说明</th>
                                         <th width="5%"><i class="bi bi-arrow-right text-muted"></i></th>
-                                        <th width="40%">智能修正建议</th>
+                                        <th width="40%">处理结果</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -140,7 +140,11 @@ class LoggerReporter:
                                             {% if mod.type == 'SPELL' %}
                                                 <span class="badge bg-danger type-badge">错别字</span>
                                             {% elif mod.type == 'FORMAT' %}
-                                                <span class="badge bg-warning text-dark type-badge">格式错误</span>
+                                                <span class="badge bg-warning text-dark type-badge">格式清洗</span>
+                                            {% elif mod.type == 'DEDUP' %}
+                                                <span class="badge bg-info text-dark type-badge">内容去重</span>
+                                            {% elif mod.type == 'EXCEL' %}
+                                                <span class="badge bg-success type-badge">Excel 整理</span>
                                             {% else %}
                                                 <span class="badge bg-secondary type-badge">{{ mod.type }}</span>
                                             {% endif %}
@@ -160,7 +164,7 @@ class LoggerReporter:
                         {% else %}
                         <div class="p-4 text-center text-muted">
                             <i class="bi bi-shield-check fs-1 text-success opacity-50"></i>
-                            <p class="mt-2 mb-0">该文档非常完美，未发现任何错别字或格式问题！</p>
+                            <p class="mt-2 mb-0">该文档已是最新状态，未发现需要处理的内容。</p>
                         </div>
                         {% endif %}
                     </div>
@@ -173,7 +177,7 @@ class LoggerReporter:
                 {% endif %}
                 
                 <footer class="text-center text-muted mt-5 mb-4 border-top pt-4">
-                    <p>&copy; 2026 狂风校对系统 - 为企业级文档质量护航</p>
+                    <p>&copy; 2026 狂风文档处理系统 - 为企业级文档质量护航</p>
                 </footer>
             </div>
         </body>

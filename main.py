@@ -7,7 +7,7 @@ from core.logger_reporter import LoggerReporter
 from core.scheduler import Scheduler
 
 def main():
-    parser = argparse.ArgumentParser(description="狂风校对器 (WindCorrector)")
+    parser = argparse.ArgumentParser(description="狂风文档处理器 (Wind DocProcessor)")
     parser.add_argument('--config', type=str, default='config.yaml', help='Path to config file')
     args = parser.parse_args()
 

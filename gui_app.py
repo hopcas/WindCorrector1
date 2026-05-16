@@ -21,7 +21,7 @@ class WindCorrectorGUI(ctk.CTk):
     def __init__(self):
         super().__init__()
         
-        self.title("狂风校对器 - 企业专业版")
+        self.title("狂风文档处理器 - 企业专业版")
         self.geometry("600x400")
         self.resizable(False, False)
         
@@ -30,14 +30,14 @@ class WindCorrectorGUI(ctk.CTk):
         
     def setup_ui(self):
         # 标题
-        self.title_label = ctk.CTkLabel(self, text="狂风文档智能校对系统", font=ctk.CTkFont(size=24, weight="bold"))
+        self.title_label = ctk.CTkLabel(self, text="狂风文档智能处理系统", font=ctk.CTkFont(size=24, weight="bold"))
         self.title_label.pack(pady=(30, 20))
         
         # 文件夹选择区
         self.folder_frame = ctk.CTkFrame(self, fg_color="transparent")
         self.folder_frame.pack(pady=10, padx=40, fill="x")
         
-        self.folder_label = ctk.CTkLabel(self.folder_frame, text="请选择要校对的文件夹：", font=ctk.CTkFont(size=14))
+        self.folder_label = ctk.CTkLabel(self.folder_frame, text="请选择要处理的文件夹：", font=ctk.CTkFont(size=14))
         self.folder_label.pack(anchor="w")
         
         self.folder_path_var = ctk.StringVar()
@@ -64,7 +64,7 @@ class WindCorrectorGUI(ctk.CTk):
         self.btn_frame = ctk.CTkFrame(self, fg_color="transparent")
         self.btn_frame.pack(pady=30)
         
-        self.start_btn = ctk.CTkButton(self.btn_frame, text="开始校对", font=ctk.CTkFont(size=16, weight="bold"), 
+        self.start_btn = ctk.CTkButton(self.btn_frame, text="开始处理", font=ctk.CTkFont(size=16, weight="bold"), 
                                        width=150, height=40, command=self.start_processing)
         self.start_btn.pack(side="left", padx=20)
         

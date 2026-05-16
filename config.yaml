@@ -1,26 +1,51 @@
+# 运行模式
+mode: "all"  # correct / dedup / excel / all / rename
+
+# 输入配置
 input:
   root_dir: "./test_docs"
   extensions: [".txt", ".docx"]
   recursive: true
 
+# 输出配置
 output:
   save_mode: "overwrite"  # or "new_folder"
   backup_suffix: ".bak"
 
+# 文字去重配置
+dedup:
+  method: "paragraph"  # paragraph / line
+  output_suffix: "_dedup"
+
+# Excel整理配置
+excel:
+  dedup_columns: []  # 为空则整行去重
+  sort_column: null
+
+# 批量改名配置
+rename:
+  enabled: false
+  prefix: "processed_"
+  extensions: [".txt", ".docx", ".xlsx"]
+
+# 性能配置
 performance:
   max_workers: 16
   queue_size: 100
 
+# 自定义资源路径
 custom:
   dict_path: "./custom_dict.csv"
   rules_path: "./custom_rules.json"
 
+# 日志配置
 logging:
   level: "INFO"
   file: "./logs/corrector.log"
   max_bytes: 10485760
   backup_count: 5
 
+# 报告配置
 report:
   format: "html"
   output_path: "./reports/"
